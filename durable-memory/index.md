@@ -32,6 +32,7 @@ Repository: https://github.com/lmctl-ai/lmok.
 | [15-script-languages.md](15-script-languages.md) | lmscript/lmcode grammars and the S5 injection seam |
 | [java.md](java.md) | Java parser, facts, nine tier-1 rules and syntax limits |
 | [cpp.md](cpp.md) | C++ parser, header policy, facts, nine tier-1 rules and known limits |
+| [18-ci-status.md](18-ci-status.md) | CI status: Windows temp-dir lock fix and next steps |
 
 Operational name: **lmok** (binary, schemas, CMake and install paths).
 The [current CLI and setup](../README.md) and [pack inventory](../rules/README.md#pack-inventory)
