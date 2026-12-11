@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """C++ grammar, header policy, rules, metrics and facts oracles across native CI platforms."""
 import collections
+import contextlib
 import json
 import os
 from pathlib import Path
@@ -199,11 +200,11 @@ class CppOS(unittest.TestCase):
         # --header-lang cpp overrides .h across facts and index, invalidating stale c rows.
         db = self.work / 'index.db'
         self.run_host('index', '--db', db, proj)
-        with sqlite3.connect(db) as con:
+        with contextlib.closing(sqlite3.connect(db)) as con:
             row = con.execute('SELECT lang FROM files WHERE path LIKE ?', ('%hdr.h',)).fetchone()
             self.assertEqual(row, ('c',))
         self.run_host('index', '--db', db, '--header-lang', 'cpp', proj)
-        with sqlite3.connect(db) as con:
+        with contextlib.closing(sqlite3.connect(db)) as con:
             row = con.execute('SELECT lang FROM files WHERE path LIKE ?', ('%hdr.h',)).fetchone()
             self.assertEqual(row, ('cpp',))
             ft = con.execute('SELECT lang FROM file_text WHERE path = ?', (hdr.resolve().as_posix(),)).fetchone()
