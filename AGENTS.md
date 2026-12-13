@@ -7,7 +7,6 @@ lmok is a standalone CLI host (C++, tree-sitter) for lmscript/lmcode: linting, f
 ```repo-map
 repo: lmctl-ai/lmok
 depends_on: lmctl-ai/lmcode-cpp, lmctl-ai/tree-sitter-lmcode, lmctl-ai/tree-sitter-lmscript, lmctlhq/lmctl-mono
-dependents: lmctl-ai/tree-sitter-lmcode
 # lmctl-ai/lmcode declares tests for lmctl-ai/lmok in its own map.
 ```
 
